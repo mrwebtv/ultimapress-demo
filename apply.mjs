@@ -74,9 +74,4 @@ edit('src/components/admin/Spine/index.tsx', (s) =>
     .replace("        { key: 'security', label: 'Security', href: `${admin}/security`, meta: 'Code and package check' },\n", ''),
 )
 
-// Classic sidebar menu by default.
-edit('src/collections/Users/index.ts', (s) =>
-  once(s, "name: 'menuStyle',\n      label: 'Menu style',\n      type: 'select',\n      defaultValue: 'spine',", "name: 'menuStyle',\n      label: 'Menu style',\n      type: 'select',\n      defaultValue: 'sidebar',"),
-)
-
 console.log('Demo applied.')
