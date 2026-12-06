@@ -70,6 +70,7 @@ const FEATURES = [
 const SHOTS = [
   ['/img/shot-site.jpg', 'A real website, ready to edit'],
   ['/img/shot-builder.jpg', 'The visual builder'],
+  ['/img/shot-admin.jpg', 'Your dashboard'],
 ]
 
 /** 60 -> "60 minutes", 120 -> "2 hours". */
