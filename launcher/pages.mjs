@@ -158,7 +158,7 @@ export function landing({ siteKey, error = '', email = '', minutes, inUse = 0, m
     <div>
       <ul class="hero-tag"><li>${minutes}-minute demo</li><li>Ready in seconds</li><li>Nothing to install</li></ul>
       <h1>Test drive UltimaPress for free</h1>
-      <p class="lead">A real website with the visual builder, the online store and the full admin, ready in seconds. Change anything and try every feature, for ${hours}.</p>
+      <p class="lead">A real website with the visual builder, the online store and the full admin. Change anything and try every feature, for ${hours}.</p>
       ${
         paused
           ? `<div class="lp-form-off"><div class="signup" aria-hidden="true" inert><div class="signup-in">
