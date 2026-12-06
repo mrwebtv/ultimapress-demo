@@ -156,7 +156,7 @@ export function landing({ siteKey, error = '', email = '', minutes, inUse = 0, m
   </style>
   <section class="hero">
     <div>
-      <ul class="hero-tag"><li>${hours} demo</li><li>No credit card</li><li>Nothing to install</li></ul>
+      <ul class="hero-tag"><li>${minutes}-minute demo</li><li>No credit card</li><li>Nothing to install</li></ul>
       <h1>Test drive UltimaPress for free</h1>
       <p class="lead">A real website with the visual builder, the online store and the full admin, ready in seconds. Click around, change anything, break things. It's yours for ${hours}.</p>
       ${
