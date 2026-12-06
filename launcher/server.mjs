@@ -459,7 +459,7 @@ async function start(req, res) {
   }
   if (!(await turnstileOk(String(form.get('cf-turnstile-response') || ''), ip))) {
     refused('check')
-    return again('Please tick the check below the email, then press Try now again.')
+    return again('Please tick the check below the email, then press Start my demo again.')
   }
 
   // All slots taken: nobody new starts (the button is greyed out too).

@@ -82,47 +82,67 @@ export function landing({ siteKey, error = '', email = '', minutes, inUse = 0, m
   return layout(
     'Try UltimaPress free',
     `<style>
-  main{max-width:1180px}
-  .lp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"copy show" "form show";gap:28px 56px;align-items:start}
-  .lp-copy{grid-area:copy}.lp-form{grid-area:form}.lp-show{grid-area:show}
-  @media (max-width:900px){.lp{grid-template-columns:1fr;grid-template-areas:"copy" "form" "show"}}
-  .lp h1{font-size:clamp(38px,5.4vw,64px);margin:0 0 16px}
-  .lp .lead{margin:0}
-  .lp-form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  main{max-width:1200px}
+  html,body{overflow-x:clip}
+  .hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center;padding:24px 0 8px}
+  .hero::before{content:"";position:absolute;inset:-120px -40px auto auto;width:720px;height:560px;background:radial-gradient(closest-side,rgba(138,43,255,.28),transparent 70%);pointer-events:none;z-index:-1}
+  .hero-tag{display:inline-flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;padding:0;list-style:none}
+  .hero-tag li{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:13.5px;font-weight:600;color:var(--text)}
+  .hero-tag li:first-child{background:linear-gradient(135deg,var(--a),var(--b));border-color:transparent;color:#fff}
+  .hero h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.035em;margin:0 0 18px}
+  .hero .lead{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--muted);margin:0 0 26px;max-width:34em}
+  .signup{position:relative;border-radius:22px;padding:1.5px;background:linear-gradient(120deg,#00e0ff,#1f3bff 25%,#8a2bff 50%,#f21cd9 75%,#ffc21f)}
+  .signup-in{border-radius:21px;background:#120d2c;padding:20px}
   .lp-row{display:flex;gap:10px;flex-wrap:wrap}
-  .lp-row input{flex:1 1 220px;margin:0}
-  .lp-row .btn{flex:0 0 auto}
+  .lp-row input{flex:1 1 220px;margin:0;height:54px;font-size:17px}
+  .lp-row .btn{flex:0 0 auto;height:54px;padding:0 26px;font-size:17px}
+  .cf-turnstile{margin-top:12px}
   .lp-assure{display:flex;gap:16px;flex-wrap:wrap;margin:14px 0 0;font-size:14px;color:var(--text)}
   .lp-assure span{display:inline-flex;align-items:center;gap:6px}
-  .lp-assure svg{color:#7ee2b8}
-  .cost{margin:16px 0 0;padding:14px 16px;border-radius:12px;background:#0e0a26;border:1px solid var(--line)}
-  .cost b{display:block;margin-bottom:8px}
-  .cost dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0;font-size:15px}
-  .cost dt{color:var(--muted)}.cost dd{margin:0}.cost a{color:var(--text);font-weight:600}.cost strong{color:#7ee2b8}
-  @media (max-width:480px){.cost dl{grid-template-columns:1fr;gap:2px}.cost dd{margin-bottom:8px}}
-  .lp-form-off{grid-area:form}.lp-form-off .lp-form{opacity:.45;filter:grayscale(.6);pointer-events:none;user-select:none}
-  .how{margin:24px 0 0}
-  .how b{display:block;margin-bottom:10px;font-size:18px}
-  .how ol{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:10px}
-  .how li{counter-increment:s;position:relative;padding:0 0 0 40px;line-height:1.5}
-  .how li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
-    font-weight:800;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--a),var(--b))}
-  .how li strong{color:var(--text)}
-  .how li{color:var(--muted)}
-  .how-note{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--b);background:rgba(226,54,155,.08);border-radius:0 10px 10px 0;font-size:14.5px;line-height:1.5;color:var(--muted)}
-  .lp-fine{font-size:12.5px;line-height:1.5;color:var(--muted);margin:14px 0 0;opacity:.85}
-  .cf-turnstile{margin-top:12px}
-  .frame{border-radius:16px;border:1px solid var(--line);background:#120d2c;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
-  .frame-bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .lp-assure svg{color:#7ee2b8;width:18px;height:18px}
+  .lp-fine{font-size:12.5px;line-height:1.5;color:var(--muted);margin:12px 0 0;opacity:.85}
+  .lp-form-off .signup{opacity:.45;filter:grayscale(.6);pointer-events:none;user-select:none}
+  .show{position:relative}
+  .frame{position:relative;border-radius:18px;border:1px solid #3a2f63;background:#120d2c;box-shadow:0 40px 120px rgba(80,30,170,.45),0 0 0 1px rgba(255,255,255,.03);overflow:hidden;transform:perspective(1600px) rotateY(-6deg) rotateX(2deg);transform-origin:left center}
+  .frame-bar{display:flex;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line)}
   .frame-bar i{width:10px;height:10px;border-radius:50%;background:#3a3264}
   .slides{position:relative;aspect-ratio:16/10}
   .slides figure{position:absolute;inset:0;margin:0;opacity:0;animation:show 15s infinite}
   .slides figure:nth-child(2){animation-delay:5s}.slides figure:nth-child(3){animation-delay:10s}
   .slides img{width:100%;height:100%;object-fit:cover;display:block}
-  .slides figcaption{position:absolute;left:14px;bottom:14px;padding:7px 12px;border-radius:999px;background:rgba(11,8,32,.82);font-size:14px;font-weight:600}
+  .slides figcaption{position:absolute;left:14px;bottom:14px;padding:7px 12px;border-radius:999px;background:rgba(11,8,32,.85);font-size:14px;font-weight:600}
   @keyframes show{0%{opacity:0}4%{opacity:1}31%{opacity:1}36%{opacity:0}100%{opacity:0}}
-  @media (prefers-reduced-motion:reduce){.slides figure{animation:none}.slides figure:first-child{opacity:1}}
-  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:56px 0 0}
+  .float{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(21,16,48,.92);border:1px solid #3a2f63;box-shadow:0 18px 40px rgba(0,0,0,.45);font-size:14px;font-weight:700;backdrop-filter:blur(8px)}
+  .float i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b))}
+  .float i svg{width:16px;height:16px;color:#fff}
+  .float small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+  .float--a{left:-26px;bottom:44px;animation:bob 6s ease-in-out infinite}
+  .float--b{right:-14px;top:-18px;animation:bob 6s ease-in-out 3s infinite}
+  @keyframes bob{50%{transform:translateY(-8px)}}
+  @media (prefers-reduced-motion:reduce){.slides figure{animation:none}.slides figure:first-child{opacity:1}.float{animation:none}}
+  .try{margin:80px 0 0}
+  .try h2,.costs h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.025em;margin:0 0 20px}
+  .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+  .card{position:relative;border-radius:18px;padding:22px;background:var(--card);border:1px solid var(--line);transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-3px);border-color:#4b3b78}
+  .card i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--a),var(--b));margin-bottom:16px}
+  .card i svg{color:#fff}
+  .card h3{font-size:18px;margin:0 0 6px;letter-spacing:-.01em}
+  .card p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+  .card--new::after{content:"New";position:absolute;right:16px;top:18px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;color:#06150b;background:#3ee07a}
+  .walk{display:flex;gap:14px;align-items:flex-start;margin:16px 0 0;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(226,54,155,.06);color:var(--muted);font-size:15px;line-height:1.55}
+  .walk svg{flex:0 0 auto;color:var(--b);margin-top:2px}
+  .walk b{color:var(--text)}
+  .costs{margin:64px 0 0}
+  .cost3{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:14px}
+  .cost3 div{border-radius:18px;padding:20px 22px;background:var(--card);border:1px solid var(--line)}
+  .cost3 span{display:block;color:var(--muted);font-size:14px;margin-bottom:6px}
+  .cost3 b{display:block;font-size:28px;letter-spacing:-.02em;margin-bottom:4px}
+  .cost3 p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+  .cost3 a{color:var(--text);font-weight:700}
+  .cost3 .vps{border:1.5px solid #3ee07a;background:rgba(62,224,122,.06)}
+  .cost3 .vps b{color:#3ee07a}
+  .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:64px 0 0}
   .feat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
   .feat svg{color:var(--b)}
   .feat h3{font-size:18px;margin:12px 0 6px}
@@ -131,84 +151,69 @@ export function landing({ siteKey, error = '', email = '', minutes, inUse = 0, m
   .by b{font-size:17px}.by a{color:var(--text)}
   .by .facts{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
   .by .facts span{padding:6px 12px;border-radius:999px;background:var(--card);font-size:14px;color:var(--muted)}
+  @media (max-width:980px){.hero{grid-template-columns:1fr;gap:40px}.frame{transform:none}.float--a{left:8px}.float--b{right:8px}.cards{grid-template-columns:1fr 1fr}.cost3{grid-template-columns:1fr}}
+  @media (max-width:560px){.cards{grid-template-columns:1fr}.lp-row .btn{width:100%}.float{display:none}}
   </style>
-  <div class="lp">
-    <div class="lp-copy">
+  <section class="hero">
+    <div>
+      <ul class="hero-tag"><li>Free for ${hours}</li><li>No credit card</li><li>Nothing to install</li></ul>
       <h1>Test drive UltimaPress for free</h1>
-      <p class="how-note" style="margin:0">This demo is a walkaround: it's for testing the main features, so some are switched off. For instance, getting AI to build whole new features, like a full property listing system, needs your own server, where Claude can change the code. Also, all Security tools and features are only available in the live version.</p>
-      <p class="how-note" style="margin:12px 0 0"><b>Want to try the online store?</b> It's off by default. Open Site Settings, then the Features tab, tick Store, save, and reload the page. The Store then appears in the menu.</p>
-      <div class="how">
-        <b>Here's what you can try right now:</b>
-        <ol>
-          <li><strong>Connect Claude or ChatGPT.</strong> One click, under Connect AI Client.</li>
-          <li><strong>Edit the homepage.</strong> This real estate homepage was built with Claude. Open Pages, then Home, and change anything yourself in the visual builder.</li>
-          <li><strong>Ask AI to build a page.</strong> For example: "Add a page with 6 featured homes and a valuation form."</li>
-          <li><strong>Make it yours.</strong> Change anything, try everything, enjoy.</li>
-        </ol>
-      </div>
-    </div>
-    ${
-      paused
-        ? ''
-        : `    <form class="lp-form" method="post" action="/start">
-      <input type="hidden" name="src" value="${esc(source)}">
-      ${error ? `<p class="error" role="alert">${esc(error)}</p>` : ''}
+      <p class="lead">A real website with the visual builder, the online store and the full admin, ready in seconds. Click around, change anything, break things. It's yours for ${hours}.</p>
       ${
-        full
-          ? `<div class="slots slots--full" role="status"><strong>Sorry, all ${max} demo slots are in use.</strong>A slot frees up as soon as someone finishes. This page checks every 30 seconds.</div>`
-          : inUse > max / 2
-            ? `<div class="slots slots--busy" role="status"><strong>${inUse} of ${max} demo slots in use</strong>Start yours while there is room.</div>`
-            : ''
+        paused
+          ? `<div class="lp-form-off"><div class="signup" aria-hidden="true" inert><div class="signup-in">
+        <div class="lp-row"><input type="email" placeholder="Your email" disabled tabindex="-1"><button class="btn" type="button" disabled tabindex="-1">Start my demo</button></div>
+      </div></div>
+      <div class="slots slots--full" role="status" style="margin:14px 0 0"><strong>Whoa, seems like everyone wants to test UltimaPress today.</strong>Sorry! Every demo slot is in use right now. Check back later today.</div></div>`
+          : `<form class="signup lp-form" method="post" action="/start"><div class="signup-in">
+        <input type="hidden" name="src" value="${esc(source)}">
+        ${error ? `<p class="error" role="alert">${esc(error)}</p>` : ''}
+        ${
+          full
+            ? `<div class="slots slots--full" role="status"><strong>Sorry, all ${max} demo slots are in use.</strong>A slot frees up as soon as someone finishes. This page checks every 30 seconds.</div>`
+            : inUse > max / 2
+              ? `<div class="slots slots--busy" role="status"><strong>${inUse} of ${max} demo slots in use</strong>Start yours while there is room.</div>`
+              : ''
+        }
+        <label for="email" class="sr">Your email</label>
+        <div class="lp-row">
+          <input id="email" name="email" type="email" maxlength="200" required autocomplete="email" placeholder="Your email" value="${esc(email)}">
+          <button class="btn" type="submit"${full ? ' disabled' : ''}>Start my demo</button>
+        </div>
+        <div class="cf-turnstile" data-sitekey="${esc(siteKey)}" data-theme="dark" data-callback="upChecked"></div>
+        <p class="lp-fine">By clicking Start my demo you agree to receive marketing emails from Mr Web about UltimaPress. You can unsubscribe at any time. Your demo and everything in it are deleted after ${hours}.</p>
+      </div></form>`
       }
-      <label for="email" class="sr">Your email</label>
-      <div class="lp-row">
-        <input id="email" name="email" type="email" maxlength="200" required autocomplete="email" placeholder="Your email" value="${esc(email)}">
-        <button class="btn" type="submit"${full ? ' disabled' : ''}>Try now</button>
-      </div>
-      <div class="cf-turnstile" data-sitekey="${esc(siteKey)}" data-theme="dark" data-callback="upChecked"></div>
-      <p class="lp-assure">
-        <span>${icon('<path d="M20 6L9 17l-5-5"/>')}No credit card</span>
-        <span>${icon('<path d="M20 6L9 17l-5-5"/>')}Nothing to install</span>
-        <span>${icon('<path d="M20 6L9 17l-5-5"/>')}Ready in seconds</span>
-      </p>
-      <div class="cost">
-        <b>What does it cost?</b>
-        <dl>
-          <dt>This test drive</dt><dd><strong>Free</strong>, ${hours}</dd>
-          <dt>UltimaPress</dt><dd><strong>Free</strong>, no plan, no subscription</dd>
-          <dt>Your own site</dt><dd>You just need <strong>a server</strong> capable of running it. We use and recommend <a href="https://www.hostinger.com/mrwebvps" target="_blank" rel="noopener">Hostinger VPS</a>, with <strong style="color:#3ee07a">an extra 10% off</strong> through our link (code MRWEB applied automatically)</dd>
-        </dl>
-      </div>
-      <p class="lp-fine">By clicking Try now you agree to receive marketing emails from Mr Web about UltimaPress. You can unsubscribe at any time. Your demo and everything in it are deleted after ${hours}.</p>
-    </form>`
-    }${
-      paused
-        ? `<div class="lp-form-off"><div class="lp-form" aria-hidden="true" inert>
-      <div class="lp-row"><input type="email" placeholder="Your email" disabled tabindex="-1"><button class="btn" type="button" disabled tabindex="-1">Try now</button></div>
-      <p class="lp-assure">
-        <span>${icon('<path d="M20 6L9 17l-5-5"/>')}No credit card</span>
-        <span>${icon('<path d="M20 6L9 17l-5-5"/>')}Nothing to install</span>
-        <span>${icon('<path d="M20 6L9 17l-5-5"/>')}Ready in seconds</span>
-      </p>
-      <div class="cost">
-        <b>What does it cost?</b>
-        <dl>
-          <dt>This test drive</dt><dd><strong>Free</strong>, ${hours}</dd>
-          <dt>UltimaPress</dt><dd><strong>Free</strong>, no plan, no subscription</dd>
-          <dt>Your own site</dt><dd>You just need <strong>a server</strong> capable of running it. We use and recommend Hostinger VPS</dd>
-        </dl>
-      </div>
     </div>
-    <div class="slots slots--full" role="status" style="margin:14px 0 0"><strong>Whoa, seems like everyone wants to test UltimaPress today.</strong>Sorry! Every demo slot is in use right now. Check back later today.</div></div>`
-        : ''
-    }
-    <div class="lp-show">
+    <div class="show">
       <div class="frame"><div class="frame-bar"><i></i><i></i><i></i></div>
         <div class="slides">${SHOTS.map(([src, cap], i) => `<figure><img src="${src}" alt="${esc(cap)}"${i ? ' loading="lazy"' : ''} width="1200" height="750"><figcaption>${esc(cap)}</figcaption></figure>`).join('')}</div>
       </div>
+      <div class="float float--b"><i>${icon('<path d="M4 7h16l-1.5 11a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7z"/><path d="M9 7a3 3 0 0 1 6 0"/>')}</i><span>Online store<small>New in 1.2</small></span></div>
+      <div class="float float--a"><i>${icon('<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>')}</i><span>Built with Claude<small>Ready for you to change</small></span></div>
     </div>
-  </div>
-  <div class="feats">${FEATURES.map(([t, d, ic]) => `<div class="feat">${icon(ic)}<h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('')}</div>
+  </section>
+
+  <section class="try">
+    <h2>What to try first</h2>
+    <div class="cards">
+      <div class="card"><i>${icon('<path d="M5 9l-3 3 3 3M19 9l3 3-3 3M2 12h20"/>')}</i><h3>Edit the homepage</h3><p>This real estate homepage was built with Claude. Open Pages, then Home, and change anything in the visual builder.</p></div>
+      <div class="card"><i>${icon('<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>')}</i><h3>Connect Claude or ChatGPT</h3><p>One click, under Connect AI Client. Then ask: "Add a page with 6 featured homes and a valuation form."</p></div>
+      <div class="card card--new"><i>${icon('<path d="M4 7h16l-1.5 11a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7z"/><path d="M9 7a3 3 0 0 1 6 0"/>')}</i><h3>Open the online store</h3><p>Open Site Settings, then the Features tab, tick Store, save and reload. The Store appears in the menu.</p></div>
+      <div class="card"><i>${icon('<circle cx="13.5" cy="6.5" r="1.5"/><circle cx="8.5" cy="7.5" r="1.5"/><circle cx="6.5" cy="12.5" r="1.5"/><path d="M12 2a10 10 0 1 0 0 20c1.1 0 2-.9 2-2 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/>')}</i><h3>Make it yours</h3><p>Switch the template, colours and fonts, write a post, upload images. Change anything, try everything.</p></div>
+    </div>
+    <p class="walk">${icon('<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/>')}<span><b>This demo is a walkaround</b>: it's for testing the main features, so some are switched off. For instance, getting AI to build whole new features, like a full property listing system, needs your own server, where Claude can change the code. Also, all Security tools and features are only available in the live version.</span></p>
+  </section>
+
+  <section class="costs">
+    <h2>What does it cost?</h2>
+    <div class="cost3">
+      <div><span>This test drive</span><b>Free</b><p>${hours}, then it's deleted.</p></div>
+      <div><span>UltimaPress</span><b>Free</b><p>No plan, no subscription.</p></div>
+      <div class="vps"><span>Your own site</span><b>A server</b><p>Any VPS that runs Docker. We use and recommend <a href="https://www.hostinger.com/mrwebvps" target="_blank" rel="noopener">Hostinger VPS</a>, with an extra 10% off through our link (code MRWEB applied automatically).</p></div>
+    </div>
+  </section>
+
   <div class="by">
     <div><b>Built by Dave from Mr Web.</b> <a href="https://www.youtube.com/@mr_web">See how on YouTube</a></div>
     <div class="facts"><span>Free to use</span><span>Runs on your own server</span><span>No plugins to buy</span></div>
