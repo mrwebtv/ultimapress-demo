@@ -70,7 +70,6 @@ const FEATURES = [
 const SHOTS = [
   ['/img/shot-site.jpg', 'A real website, ready to edit'],
   ['/img/shot-builder.jpg', 'The visual builder'],
-  ['/img/shot-admin.jpg', 'Your dashboard'],
 ]
 
 /** 60 -> "60 minutes", 120 -> "2 hours". */
@@ -136,6 +135,7 @@ export function landing({ siteKey, error = '', email = '', minutes, inUse = 0, m
     <div class="lp-copy">
       <h1>Test drive UltimaPress for free</h1>
       <p class="how-note" style="margin:0">This demo is a walkaround: it's for testing the main features, so some are switched off. For instance, getting AI to build whole new features, like a full property listing system, needs your own server, where Claude can change the code. Also, all Security tools and features are only available in the live version.</p>
+      <p class="how-note" style="margin:12px 0 0"><b>Want to try the online store?</b> It's off by default. Open Site Settings, then the Features tab, tick Store, save, and reload the page. The Store then appears in the menu.</p>
       <div class="how">
         <b>Here's what you can try right now:</b>
         <ol>
